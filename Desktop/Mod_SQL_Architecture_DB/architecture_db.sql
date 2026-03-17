@@ -1,0 +1,64 @@
+Full DB Creation, Query, and Join
+Hanna Jade Watson
+
+-- CREATE DATABASE architecture_db;
+-- USE architecture_db;
+-- CREATE TABLE client_details(
+-- id INT PRIMARY KEY AUTO_INCREMENT,
+-- name VARCHAR(150) NOT NULL,
+-- email VARCHAR(150) UNIQUE,
+-- password VARCHAR (100) NOT NULL
+-- );
+-- DESCRIBE client_details;
+-- CREATE TABLE meeting_details(
+-- topic VARCHAR(100) NOT NULL, 
+-- details TEXT, 
+-- number_attendees INT, 
+-- meeting_date DATE
+-- );
+-- DESCRIBE meeting_details;
+-- ALTER TABLE meeting_details
+-- ADD client_id INT NOT NULL;
+-- DESCRIBE meeting_details; 
+-- ALTER TABLE meeting_details
+-- ADD FOREIGN KEY (client_id)
+-- REFERENCES client_details(id);
+-- DESCRIBE meeting_details;
+-- DESCRIBE client_details;
+--****Passwords are for demo purposes only****
+-- INSERT INTO client_details (name, email, password)
+-- VALUES 
+-- ('Alice Arnold', 'alice@gmail.com', 'Cool123!'),
+-- ('Benny Blanco', 'ben@hotmail.com', 'Pass234'), 
+-- ('Cassidy Crews', 'cassidy@yahoo.com', 'Paws42'),
+-- ('Dennis Dover', 'dennis@aol.com', 'cliffs754');
+-- SELECT * FROM client_details;
+-- -- INSERT INTO client_details (name, email, password)
+-- VALUES
+-- ('Emilia Vance', 'emilia@email.com', 'Truth432');
+-- USE architecture_db;
+-- SELECT * FROM client_details;
+-- UPDATE client_details
+-- SET name = 'Emilia Emerson'
+-- WHERE id = 5; 
+-- SELECT * FROM client_details;
+-- INSERT INTO client_details (name, email, password)
+-- VALUES
+-- ('Francine Fox', 'francine@aol.com', 'Love123');
+-- SELECT * FROM client_details;
+-- DELETE FROM client_details
+-- WHERE id = 6; 
+-- SELECT * FROM client_details;
+-- DESCRIBE meeting_details;
+-- INSERT INTO meeting_details (topic, details, number_attendees, meeting_date, client_id)
+-- VALUES
+-- ('Downtown project', 'This is a meeting to discuss the status of the Downtown project. We have drawn up the plans and taken initial photos of the site.', 6, '2026-03-21', 4),
+-- ('IceCream Shop', 'This is a meeting to discuss completion of the icecream shop. There are only 2 punch list items left to complete.', 7, '2026-02-28', 1),
+-- ('Home Build', 'This is a meeting to discuss the design of clients home build. Will continue to update as needed.', 4, '2026-04-14', 3),
+-- ('Elementary School', 'This is a meeting to discuss the status of the Elem school. We have encountered a biohazard issue that needs discussion and planning.', 9, '2026-02-18', 2),
+-- ('Concert venue', 'This is a meeting to discuss the build of the concert venue. Plans are drawn up, materials purchased, and work planned', 8, '2026-05-30', 5);
+-- SELECT * FROM meeting_details;
+-- SELECT c.name AS client_name, m.topic, m.meeting_date, m.number_attendees
+-- FROM client_details c
+-- INNER JOIN meeting_details m
+-- ON c.id = m.client_id;
